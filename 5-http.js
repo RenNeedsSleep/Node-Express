@@ -1,11 +1,12 @@
 const http = require('http');
 
 const server = http.createServer((req,res)=>{
+    console.log('request event')
 if(req.url === '/'){
-    res.end('Welcome to our homepage')
+    return res.end('Welcome to our homepage')
 }
 if(req.url === '/about'){
-    res.end('Here is our short history')
+    return res.end('Here is our short history')
 }
 else{
 res.end(`
@@ -16,5 +17,6 @@ res.end(`
 }
 })
 
-console.log('running on localhost:5000')
-server.listen(5000)
+server.listen(5000, ()=>{
+    console.log('running on localhost:5000')
+})
